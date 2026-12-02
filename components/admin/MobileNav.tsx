@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { DollarSign, Home, Inbox, LogOut, MoreHorizontal, Package, StickyNote, X } from "lucide-react";
+import { DollarSign, Home, Inbox, LogOut, Megaphone, MoreHorizontal, Package, StickyNote, X } from "lucide-react";
 import { useAdminSignOut } from "./useAdminSignOut";
 
 const tabs = [
@@ -43,6 +43,14 @@ export default function MobileNav({ userEmail }: { userEmail?: string }) {
                 <X className="h-5 w-5" />
               </button>
             </div>
+            <Link
+              href="/admin/flyer"
+              onClick={() => setOpen(false)}
+              aria-current={pathname?.startsWith("/admin/flyer") ? "page" : undefined}
+              className="flex min-h-[56px] items-center gap-3 rounded-xl px-3 text-base font-semibold"
+            >
+              <Megaphone className="h-5 w-5" /> Make a flyer
+            </Link>
             <Link
               href="/"
               onClick={() => setOpen(false)}
