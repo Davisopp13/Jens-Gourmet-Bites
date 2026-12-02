@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { Megaphone, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import ProductTable from "@/components/admin/ProductTable";
 
@@ -36,10 +36,16 @@ export default async function AdminProductsPage() {
             Manage your cookie products
           </p>
         </div>
-        <Link href="/admin/products/new" className="btn-primary w-full shrink-0 sm:w-auto">
-          <Plus className="w-5 h-5 mr-1" />
-          Add Product
-        </Link>
+        <div className="grid w-full shrink-0 grid-cols-2 gap-3 sm:flex sm:w-auto">
+          <Link href="/admin/flyer" className="btn-secondary gap-1 px-3 sm:px-6">
+            <Megaphone className="w-5 h-5 shrink-0" />
+            Make a flyer
+          </Link>
+          <Link href="/admin/products/new" className="btn-primary gap-1 px-3 sm:px-6">
+            <Plus className="w-5 h-5 shrink-0" />
+            Add Product
+          </Link>
+        </div>
       </div>
 
       {/* Responsive product list */}

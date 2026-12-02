@@ -10,6 +10,7 @@ import {
   Home,
   DollarSign,
   StickyNote,
+  Megaphone,
 } from "lucide-react";
 
 interface AdminHeaderProps {
@@ -70,6 +71,14 @@ export default function AdminHeader({ userEmail }: AdminHeaderProps) {
             >
               <DollarSign className="w-4 h-4" />
               <span className="hidden lg:inline">Pricing</span>
+            </Link>
+            <Link
+              href="/admin/flyer"
+              aria-label="Flyer"
+              className="flex items-center justify-center min-h-11 min-w-11 gap-1 rounded-lg px-2 text-[#FFF8E8] hover:bg-white/10 hover:text-cat-tape transition-colors text-sm"
+            >
+              <Megaphone className="w-4 h-4" />
+              <span className="hidden lg:inline">Flyer</span>
             </Link>
             <InquiryNav />
           </nav>
