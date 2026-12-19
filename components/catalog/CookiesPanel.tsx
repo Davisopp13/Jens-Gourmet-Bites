@@ -1,5 +1,5 @@
 import { Product } from "@/lib/types";
-import { formatPrice, truncateText } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 
 interface CookiesPanelProps {
   products: Product[];
@@ -53,9 +53,9 @@ export default function CookiesPanel({ products, picks, stamped, onToggle, onOrd
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-sm leading-relaxed">{truncateText(product.description, 100)}</p>
+                  <p className="mt-1 text-sm leading-relaxed">{product.description}</p>
                   <ul className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold">
-                    {product.available_baked && <li className="rounded-full bg-cat-paper px-2 py-0.5">Fresh baked</li>}
+                    {product.available_baked && <li className="rounded-full bg-cat-paper px-2 py-0.5">Baked</li>}
                     {product.available_frozen && <li className="rounded-full bg-cat-paper px-2 py-0.5">Frozen dough</li>}
                     {product.has_pecan_option && <li className="rounded-full bg-cat-paper px-2 py-0.5">Pecan option</li>}
                   </ul>

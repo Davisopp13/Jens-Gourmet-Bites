@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Send, Loader2, CheckCircle, AlertCircle, X } from "lucide-react";
+import { formatLabel, hasFormatChoice, orderSelection } from "@/lib/catalog-order";
 import { ContactFormData, Product } from "@/lib/types";
 import { DEFAULT_WEBSITE_CONTENT, type WebsiteContent } from "@/lib/website-content";
 
@@ -56,14 +57,10 @@ export default function OrderPanel({
     setStatus("loading");
     setErrorMessage("");
 
-    const cookieLine = picked.length
-      ? `Cookies on my order card: ${picked.map((p) => p.name).join(", ")}.`
-      : "";
-    const message = [cookieLine, formData.message.trim()]
-      .filter(Boolean)
-      .join("\n\n");
-
-    const payload = JSON.stringify({ ...formData, message });
+    const order = orderSelection(picked, formData.preferred_format);
+    const message = [order.line, formData.message.trim()].filter(Boolean).join("\n\n");
+    const orderData = { ...formData, preferred_format: order.preferred_format, message };
+    const payload = JSON.stringify(orderData);
     if (!submission.current || submission.current.payload !== payload) {
       submission.current = { payload, id: crypto.randomUUID() };
     }
@@ -72,8 +69,7 @@ export default function OrderPanel({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...formData,
-          message,
+          ...orderData,
           submission_id: submission.current.id,
         }),
       });
@@ -103,7 +99,7 @@ export default function OrderPanel({
   const headline =
     picked.length === 0
       ? "Nothing on the card yet"
-      : `${picked.length} on the card, ready to bake`;
+      : `${picked.length} on your order card`;
 
   return (
     <div className="max-w-[640px]">
@@ -157,7 +153,9 @@ export default function OrderPanel({
                   key={p.id}
                   className="flex items-center gap-1 rounded-full border-2 border-cat-ink bg-cat-butter py-0.5 pl-3 pr-1 text-sm font-semibold"
                 >
-                  {p.name}
+                  <span>{p.name}{formatLabel(p, formData.preferred_format) && (
+                    <span className="font-normal">{` (${formatLabel(p, formData.preferred_format)})`}</span>
+                  )}</span>
                   <button
                     type="button"
                     onClick={() => onRemove(p.id)}
@@ -243,9 +241,9 @@ export default function OrderPanel({
                   placeholder="(555) 123-4567"
                 />
               </div>
-              <div>
+              {picked.some(hasFormatChoice) && <div>
                 <label htmlFor="preferred_format" className={labelClass}>
-                  Preferred format
+                  Format for items with a choice
                 </label>
                 <select
                   id="preferred_format"
@@ -258,7 +256,7 @@ export default function OrderPanel({
                   <option value="frozen">Frozen dough</option>
                   <option value="baked">Fresh baked</option>
                 </select>
-              </div>
+              </div>}
             </div>
 
             <div>
