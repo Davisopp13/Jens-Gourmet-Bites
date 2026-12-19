@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { Cookie } from "lucide-react";
 import { Product } from "@/lib/types";
 import { formatPrice, truncateText } from "@/lib/utils";
 
@@ -13,10 +11,10 @@ interface CookiesPanelProps {
 
 // Each index card gets its own paper colour and a slight resting tilt.
 const CARD_STYLES = [
-  { bg: "bg-cat-butter", photo: "bg-[#F6E3B6]", r: "-1.5deg" },
-  { bg: "bg-cat-mint", photo: "bg-[#EAF0DC]", r: "1.2deg" },
-  { bg: "bg-cat-blush", photo: "bg-[#F9DDD1]", r: "-0.8deg" },
-  { bg: "bg-cat-sky", photo: "bg-[#E2EEF5]", r: "1.6deg" },
+  { bg: "bg-cat-butter", r: "-1.5deg" },
+  { bg: "bg-cat-mint", r: "1.2deg" },
+  { bg: "bg-cat-blush", r: "-0.8deg" },
+  { bg: "bg-cat-sky", r: "1.6deg" },
 ];
 
 export default function CookiesPanel({ products, picks, stamped, onToggle, onOrder }: CookiesPanelProps) {
@@ -55,22 +53,7 @@ export default function CookiesPanel({ products, picks, stamped, onToggle, onOrd
                       </span>
                     )}
                   </div>
-                  <div className={`relative aspect-[4/3] overflow-hidden ${style.photo}`}>
-                    {product.image_url ? (
-                      <Image
-                        src={product.image_url}
-                        alt={product.name}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-cat-rust">
-                        <Cookie className="h-12 w-12" aria-hidden="true" />
-                      </div>
-                    )}
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed">{truncateText(product.description, 100)}</p>
+                  <p className="mt-1 text-sm leading-relaxed">{truncateText(product.description, 100)}</p>
                   <ul className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold">
                     {product.available_baked && <li className="rounded-full bg-cat-paper px-2 py-0.5">Fresh baked</li>}
                     {product.available_frozen && <li className="rounded-full bg-cat-paper px-2 py-0.5">Frozen dough</li>}
